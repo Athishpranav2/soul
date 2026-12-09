@@ -302,6 +302,7 @@ input:focus { outline: 2px solid var(--acc); outline-offset: 2px; }
 .build-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .build-name { font-size: 28px; font-weight: 800; letter-spacing: var(--track-md); }
 .build-no { font-size: 22px; color: var(--mute); }
+.build-desc { margin-top: -14px; font-size: 16px; line-height: 1.4; color: var(--soft); }
 .build-art { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 
 .mock-app {
@@ -854,6 +855,9 @@ html:has(.lead-modal[open]) { overflow: hidden; }
 
   .v-up { animation: up linear both; animation-timeline: view(); animation-range: var(--ra, entry 10% cover 35%); }
   .v-pop { animation: popS linear both; animation-timeline: view(); animation-range: var(--ra); }
+  /* The table scrolls sideways, so its dots follow the table's place on the page, not view(). */
+  .compare-scroll { view-timeline: --cmp block; }
+  .compare .v-pop { animation-timeline: --cmp; }
 
   .s4a { animation: up linear both; animation-timeline: --s4; animation-range: var(--ra); }
   .s4drop { animation: flyIn linear both; animation-timeline: --s4; animation-range: var(--ra); }
