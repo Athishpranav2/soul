@@ -712,6 +712,14 @@ html:has(.lead-modal[open]) { overflow: hidden; }
   font-size: 14px;
   color: var(--mute);
 }
+.footer-call { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.footer-call a { color: var(--soft); font-weight: 600; }
+.footer-call a:hover { color: var(--acc); }
+.start-call { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: -8px; text-align: center; }
+.start-call a { display: inline-flex; flex-direction: column; gap: 2px; padding: 12px 18px; border-radius: 16px; background: var(--panel); box-shadow: inset 0 0 0 1px rgba(236, 237, 230, 0.1); transition: box-shadow .3s; }
+.start-call a:hover { box-shadow: inset 0 0 0 1px var(--acc); }
+.start-call b { font-size: 15px; }
+.start-call span { font-size: 14px; color: var(--acc); font-weight: 600; }
 .footer-brand { display: flex; align-items: center; gap: 12px; }
 .footer-brand strong { font-weight: 800; color: var(--ink); letter-spacing: var(--track-brand); text-transform: uppercase; }
 
