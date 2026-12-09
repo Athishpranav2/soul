@@ -568,6 +568,7 @@ input:focus { outline: 2px solid var(--acc); outline-offset: 2px; }
 .next-claim { max-width: 760px; font-size: clamp(24px, 3vw, 40px); line-height: 1.2; letter-spacing: var(--track-md); font-weight: 700; }
 .next-claim .wm { font-weight: 800; letter-spacing: var(--track-brand); text-transform: uppercase; }
 .next-title { font-size: clamp(52px, 9vw, 140px); line-height: 0.9; letter-spacing: var(--track-xl); font-weight: 800; }
+.next-link { color: var(--bg); font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; padding: 8px; }
 .next-cta { background: var(--bg); color: var(--acc); padding: 19px 34px; border-radius: 999px; font-size: 17px; font-weight: 700; }
 
 /* ---------- 7 · Start ---------- */
@@ -879,4 +880,43 @@ html:has(.lead-modal[open]) { overflow: hidden; }
   html { scroll-behavior: auto; }
   * { animation: none !important; }
   .build-window { overflow-x: auto; }
+}
+
+/* ---------- Phones: no pinned scroll scenes ----------
+   On a small screen the pinned scenes meant long stretches of empty or half-faded
+   screen. Phones get every section in normal page flow, already in its end state. */
+@media (max-width: 640px) {
+  .wd, .circ, .heroOut, .capA, .pop, .conv, .s1win, .s1cap,
+  .s2a, .s2card, .s2fly, .hl2, .s3a, .s3trk, .s3x, .s3y, .s3p, .s3u,
+  .v-up, .v-pop, .s4a, .s4drop, .s4pop, .hl4,
+  .s6a, .s6win, .s6tok, .s6st, .s6row { animation: none !important; }
+
+  .s-manifesto, .s-tools, .s-team, .s-build, .s-cost, .s-work { height: auto; }
+  .stage { position: static; height: auto; overflow: visible; }
+  .s-manifesto { padding: 96px 0; }
+  .s-team, .s-cost { padding: 88px 0; }
+  .s-build { padding: 88px 0 72px; }
+  .s-work { padding: 72px 0 88px; }
+  .s-compare { padding: 88px 24px; }
+  .compare-inner { gap: 40px; }
+
+  /* Many apps, then one app: cards in a grid, then the system card. */
+  .tools-inner { height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 88px 24px; }
+  .tools-caption { position: static; width: 100%; }
+  .capA { opacity: 1; order: 1; margin-bottom: 22px; }
+  .tools-field { display: contents; }
+  .conv, .conv-slot { position: static; translate: none; opacity: 1; transform: none; order: 2; width: calc(25% - 8px); }
+  .tool-card { width: 100%; padding: 10px; }
+  .tool-price { white-space: normal; font-size: 9px; }
+  .s1cap { order: 3; margin-top: 56px; margin-bottom: 14px; }
+  .system-slot { position: static; translate: none; order: 4; width: 100%; }
+
+  /* What we build: swipe the cards sideways. */
+  .build-window { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .build-window::-webkit-scrollbar { display: none; }
+  .build-card, .build-more { height: 400px; scroll-snap-align: center; }
+
+  /* Steps sit one under another instead of stacking over each other. */
+  .step { position: relative; top: auto; min-height: 0; }
+  .steps { gap: 20px; }
 }

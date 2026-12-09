@@ -102,23 +102,29 @@ modal.addEventListener('click', (event) => {
 
 /* The contact line stays hidden until the details above are filled in. */
 const contact = document.getElementById('contact');
-if (SITE.email) {
+if (contact && SITE.email) {
   const link = document.createElement('a');
   link.href = `mailto:${SITE.email}`;
   link.textContent = SITE.email;
   contact.append(link);
 }
-if (SITE.whatsapp) {
+if (contact && SITE.whatsapp) {
   if (SITE.email) contact.append(' · ');
   contact.append(`WhatsApp ${SITE.whatsapp}`);
 }
-contact.hidden = !(SITE.email || SITE.whatsapp);
+if (contact) contact.hidden = !(SITE.email || SITE.whatsapp);
 
 /* Pinned sections: on short screens, shrink just enough to clear the nav. */
 const header = document.querySelector('.site-header');
 const pinned = document.querySelectorAll('.manifesto, .team-inner, .cost-inner, .work-inner');
 
+const phoneScreen = matchMedia('(max-width: 640px)');
+
 function fitPinned() {
+  if (phoneScreen.matches) {
+    for (const el of pinned) el.style.transform = '';
+    return;
+  }
   const nav = header.offsetHeight;
   const gap = 12;
   for (const el of pinned) {
@@ -138,7 +144,7 @@ document.fonts.ready.then(fitPinned);
 
 /* Hero: the last line cycles through what we build. */
 const rotor = document.getElementById('rotor');
-const wordCount = rotor.children.length;
+const wordCount = rotor ? rotor.children.length : 0;
 let word = 0;
 
 function showWord(index, animate) {
@@ -146,7 +152,7 @@ function showWord(index, animate) {
   rotor.style.transform = `translateY(${-index * 1.04}em)`;
 }
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (rotor && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   setInterval(() => {
     word += 1;
     showWord(word, true);
