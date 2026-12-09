@@ -80,15 +80,23 @@ const zoom = document.getElementById('zoom');
 const zoomBody = zoom.querySelector('.cw-zoom-body');
 
 function openZoom(source) {
-  const mk = source.querySelector('.mk');
-  const copy = mk.cloneNode(true);
+  const isPhone = source.classList.contains('cw-phone-btn');
+  /* Phones are shown in their iPhone frame; desktop screens on their own. */
+  const copy = (isPhone ? source : source.querySelector('.mk')).cloneNode(true);
+  copy.removeAttribute('tabindex');
+  copy.removeAttribute('role');
   copy.style.height = '';
   zoomBody.replaceChildren(copy);
-  zoom.classList.toggle('is-phone', source.classList.contains('cw-phone-btn'));
+  zoomBody.classList.add('in');
+  zoom.classList.toggle('is-phone', isPhone);
   zoom.showModal();
   /* On a small screen keep the text readable and let it scroll sideways. */
-  fit(copy, source.classList.contains('cw-phone-btn') ? 0 : 0.62);
+  fitZoom();
   zoom.querySelector('.cw-zoom-close').focus();
+}
+function fitZoom() {
+  const mk = zoomBody.querySelector('.mk');
+  if (mk) fit(mk, zoom.classList.contains('is-phone') ? 0 : 0.62);
 }
 
 document.querySelectorAll('.cw-frame, .cw-phone-btn').forEach((source) => {
@@ -106,6 +114,5 @@ zoom.addEventListener('click', (event) => {
   if (event.target === zoom) zoom.close();
 });
 window.addEventListener('resize', () => {
-  const copy = zoomBody.firstElementChild;
-  if (zoom.open && copy) fit(copy, zoom.classList.contains('is-phone') ? 0 : 0.62);
+  if (zoom.open) fitZoom();
 });
