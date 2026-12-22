@@ -8,6 +8,7 @@
   ],
   "rewrites": [
     { "source": "/soul-salon-demo", "destination": "https://soulsalon.vercel.app/soul-salon-demo" },
+    { "source": "/soul-salon-demo/", "destination": "https://soulsalon.vercel.app/soul-salon-demo" },
     { "source": "/soul-salon-demo/:path*", "destination": "https://soulsalon.vercel.app/soul-salon-demo/:path*" },
     { "source": "/assets/:path*", "destination": "https://soulsalon.vercel.app/assets/:path*" },
     { "source": "/showcase/:path*", "destination": "https://soulsalon.vercel.app/showcase/:path*" },
