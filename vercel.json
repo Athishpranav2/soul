@@ -10,15 +10,19 @@
     { "source": "/soul-salon-demo", "destination": "https://soulsalon.vercel.app/soul-salon-demo" },
     { "source": "/soul-salon-demo/", "destination": "https://soulsalon.vercel.app/soul-salon-demo" },
     { "source": "/soul-salon-demo/:path*", "destination": "https://soulsalon.vercel.app/soul-salon-demo/:path*" },
+    { "source": "/:page(login|reset-password|admin|stylist|platform|demo|s|b)", "destination": "https://soulsalon.vercel.app/:page" },
+    { "source": "/:page(login|reset-password|admin|stylist|platform|demo|s|b)/", "destination": "https://soulsalon.vercel.app/:page" },
+    { "source": "/:page(login|reset-password|admin|stylist|platform|demo|s|b)/:path*", "destination": "https://soulsalon.vercel.app/:page/:path*" },
     { "source": "/assets/:path*", "destination": "https://soulsalon.vercel.app/assets/:path*" },
     { "source": "/showcase/:path*", "destination": "https://soulsalon.vercel.app/showcase/:path*" },
     { "source": "/favicon.svg", "destination": "https://soulsalon.vercel.app/favicon.svg" },
     { "source": "/apple-touch-icon.png", "destination": "https://soulsalon.vercel.app/apple-touch-icon.png" },
+    { "source": "/:icon(icon-192|icon-512|icon-maskable-512).png", "destination": "https://soulsalon.vercel.app/:icon.png" },
     { "source": "/staff.webmanifest", "destination": "https://soulsalon.vercel.app/staff.webmanifest" }
   ],
   "headers": [
     {
-      "source": "/((?!soul-salon-demo).*)",
+      "source": "/((?!soul-salon-demo|(?:login|reset-password|admin|stylist|platform|demo|s|b)(?:/|$)).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
